@@ -78,7 +78,14 @@ def init_db():
         current_lat REAL NOT NULL,
         current_lng REAL NOT NULL,
         assigned_zone TEXT,
-        last_maintenance TEXT
+        last_maintenance TEXT,
+        waste_fill_pct INTEGER DEFAULT 45,
+        current_load_tons REAL DEFAULT 2.5,
+        next_stop_code TEXT DEFAULT 'BIN-101',
+        next_stop_name TEXT DEFAULT 'Indiranagar Metro Station',
+        next_stop_distance_km REAL DEFAULT 0.8,
+        next_stop_eta_mins INTEGER DEFAULT 3,
+        current_speed_kmh INTEGER DEFAULT 26
     );
     """)
 

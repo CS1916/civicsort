@@ -25,6 +25,13 @@ class CreateVehiclePayload(BaseModel):
     current_lat: float = 12.9756
     current_lng: float = 77.6097
     assigned_zone: str = "Central Core"
+    waste_fill_pct: int = 45
+    current_load_tons: float = 2.5
+    next_stop_code: str = "BIN-101"
+    next_stop_name: str = "Indiranagar Metro Station"
+    next_stop_distance_km: float = 0.8
+    next_stop_eta_mins: int = 3
+    current_speed_kmh: int = 26
 
 
 class UpdateVehiclePayload(BaseModel):
@@ -34,6 +41,13 @@ class UpdateVehiclePayload(BaseModel):
     current_lat: Optional[float] = None
     current_lng: Optional[float] = None
     assigned_zone: Optional[str] = None
+    waste_fill_pct: Optional[int] = None
+    current_load_tons: Optional[float] = None
+    next_stop_code: Optional[str] = None
+    next_stop_name: Optional[str] = None
+    next_stop_distance_km: Optional[float] = None
+    next_stop_eta_mins: Optional[int] = None
+    current_speed_kmh: Optional[int] = None
 
 
 class CreateDriverPayload(BaseModel):

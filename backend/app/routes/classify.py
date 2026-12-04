@@ -45,7 +45,8 @@ async def detect_image_endpoint(
         raise HTTPException(status_code=400, detail="Empty image received.")
 
     try:
-        result = detect_multi_objects_image(image_bytes)
+        is_webcam = (image_data is not None and file is None)
+        result = detect_multi_objects_image(image_bytes, is_webcam=is_webcam)
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Multi-object detection error: {e}")

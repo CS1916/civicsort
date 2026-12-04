@@ -75,6 +75,24 @@ def serve_ui():
         return FileResponse(STANDALONE_HTML_PATH, media_type="text/html")
     return HTMLResponse("<h1>EcoRoute AI is Online</h1><p>Visit <a href='/docs'>/docs</a></p>")
 
+@app.get("/download/zip", tags=["System"])
+@app.get("/download-project", tags=["System"])
+@app.get("/EcoRoute_Full_Project.zip", tags=["System"])
+def download_project_zip():
+    """
+    Direct HTTP download for the full project ZIP archive.
+    """
+    zip_path = os.path.join(PROJECT_ROOT, "EcoRoute_Full_Project.zip")
+    if not os.path.exists(zip_path):
+        zip_path = os.path.join(STATIC_DIR, "EcoRoute_Full_Project.zip")
+    if os.path.exists(zip_path):
+        return FileResponse(
+            zip_path,
+            media_type="application/zip",
+            filename="EcoRoute_Full_Project.zip"
+        )
+    return HTMLResponse("<h3>Zip file generating, please check back in a moment or visit /static/EcoRoute_Full_Project.zip</h3>", status_code=404)
+
 @app.get("/health", tags=["System"])
 def health_check():
     return {
